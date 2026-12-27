@@ -1,0 +1,55 @@
+name: Noonday
+options:
+  bundleIdPrefix: io.github.mateuszhoffman
+  deploymentTarget: { macOS: "26.0" }
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+packages:
+  Sparkle: { url: https://github.com/sparkle-project/Sparkle, exactVersion: 2.11.1 }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.9.0"
+    CURRENT_PROJECT_VERSION: "$(MARKETING_VERSION)"
+    ARCHS: arm64
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+targets:
+  Noonday:
+    type: application
+    platform: macOS
+    sources: [Sources/Noonday]
+    dependencies: [{ package: Sparkle }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mateuszhoffman.noonday
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+    info:
+      path: Sources/Noonday/Info.plist
+      properties:
+        CFBundleDisplayName: Noonday
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        SUFeedURL: https://github.com/mateuszhoffman/noonday/releases/latest/download/appcast.xml
+        SUPublicEDKey: MHZqtsfcF6k4/rdv5DBTDlPpRceyhA3biqDYKbaNyB0=
+        SUVerifyUpdateBeforeExtraction: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSCalendarsFullAccessUsageDescription: Noonday shows your schedule in the menu bar and adds the events you type. Nothing leaves your Mac.
+        NSRemindersFullAccessUsageDescription: Noonday shows reminders next to your events and lets you tick them off. Nothing leaves your Mac.
+  NoondayTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies: [{ target: Noonday }]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.mateuszhoffman.noonday.tests
+schemes:
+  Noonday:
+    build: { targets: { Noonday: all, NoondayTests: [test] } }
+    test: { targets: [NoondayTests] }

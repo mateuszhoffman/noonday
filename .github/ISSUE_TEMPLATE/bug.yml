@@ -1,0 +1,11 @@
+name: Something is wrong
+description: Noonday misbehaves, or Apple's clock won't hide
+body:
+  - type: input
+    id: mac
+    attributes: {label: Mac model and macOS version, placeholder: "MacBook Air M4, macOS 27.3"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "A screenshot helps. Please cover private event names first."}
+    validations: {required: true}

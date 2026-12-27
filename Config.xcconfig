@@ -1,0 +1,13 @@
+// Builds without an Apple account: signed "to run locally". To sign with your own certificate, so that macOS
+// remembers permissions between builds, create Local.xcconfig next to this file (git ignores it):
+//   CODE_SIGN_IDENTITY = Apple Development
+//   DEVELOPMENT_TEAM = YOURTEAMID
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+// Keeps other programs from loading code into the app and using its calendar access. Tests need to do just that, so not in Debug.
+ENABLE_HARDENED_RUNTIME = NO
+ENABLE_HARDENED_RUNTIME[config=Release] = YES
+CODE_SIGN_ENTITLEMENTS[config=Release] = Noonday.entitlements
+// Xcode otherwise adds get-task-allow, which switches that protection off again.
+CODE_SIGN_INJECT_BASE_ENTITLEMENTS[config=Release] = NO
+#include? "Local.xcconfig"
